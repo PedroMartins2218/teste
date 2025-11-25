@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bouquet Français 🌸</title>
+  <meta name="description" content="Um buquê virtual com charadas em francês para puxar um papo leve.">
+  <style>
+    :root{
+      --bg:#fcfcfd;
+      --card:#ffffff;
+      --ink:#111827;
+      --muted:#6b7280;
+      --accent:#a78bfa;
+      --accent-2:#f0abfc;
+      --ring:rgba(167,139,250,.28);
+      --radius:18px;
+      --shadow:0 10px 28px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--ink);
+      background: radial-gradient(1200px 420px at 10% -10%, #fff, transparent),
+                  linear-gradient(180deg, #fff, #faf7ff 40%, #fdf2ff 100%);
+      display:grid; place-items:center;
+      overflow-x:hidden;
+    }
+    main{
+      width:min(820px, 92vw);
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:clamp(18px, 3vw, 28px);
+      border:1px solid #eee;
+      box-shadow:var(--shadow);
+      position:relative;
+      z-index:1;
+    }
+    header{display:flex; align-items:flex-start; gap:14px; margin-bottom:8px;}
+    .badge{
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color:#fff; padding:8px 12px; border-radius:999px; font-size:12px;
+      letter-spacing:.3px; box-shadow:0 8px 18px var(--ring);
+    }
+    h1{margin:6px 0; font-size:clamp(22px, 4.5vw, 32px); line-height:1.2;}
+    p.lead{margin:0; color:var(--muted)}
+    .bouquet{display:grid; grid-template-columns: 88px 1fr; gap:18px; align-items:center; margin:16px 0 8px;}
+    .emoji{font-size:64px; filter: drop-shadow(0 8px 16px rgba(0,0,0,.08)); transform-origin:center; animation: float 5s ease-in-out infinite;}
+    @keyframes float{0%,100%{ transform: translateY(0) rotate(0deg);}50%{ transform: translateY(-6px) rotate(-4deg);}}
+    .card{background:linear-gradient(180deg, #fff, #faf5ff); border:1px solid #efe8ff; border-radius:14px; padding:14px; box-shadow:0 6px 16px rgba(0,0,0,.05);}
+    .switch{ display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); }
+    .switch input{ width:40px; height:22px; appearance:none; background:#e8e8ef; border-radius:999px; cursor:pointer; position:relative; outline:none;}
+    .switch input::after{content:''; position:absolute; inset:3px; width:16px; height:16px; background:#fff; border-radius:999px; transform:translateX(0); transition:transform .2s ease;}
+    .switch input:checked{ background:#d9d6ff;}
+    .switch input:checked::after{ transform: translateX(18px);}
+    .grid{ display:grid; gap:12px; margin-top:14px; }
+    @media(min-width:700px){ .grid{ grid-template-columns: repeat(2, 1fr);} }
+    .riddle{ border:1px solid #e8e8f6; border-radius:12px; padding:12px; background:#fff; position:relative; }
+    .riddle h3{ margin:0 0 6px; font-size:16px; }
+    .riddle p{ margin:6px 0 10px; color:#4b5563; }
+    .muted{ color:#6b7280; font-size:13px; }
+    .actions{ display:flex; gap:8px; flex-wrap:wrap; }
+    button, .btn{ appearance:none; border:none; border-radius:10px; padding:10px 12px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; cursor:pointer; box-shadow:0 8px 18px var(--ring); transition: transform .05s ease, filter .2s ease; }
+    button:hover, .btn:hover{ filter:brightness(1.03) saturate(1.03); }
+    button:active, .btn:active{ transform: translateY(1px) scale(.998); }
+    .ghost{ background:#fff; color:var(--ink); border:1px solid #eee; box-shadow:none; }
+    .petal{ position: fixed; top: -10vh; width: 14px; height: 14px; opacity:.75; background: radial-gradient(circle at 30% 30%, #ffe3ff, #f39af3); border-radius: 60% 40% 65% 35% / 60% 35% 65% 40%; animation: fall linear forwards; filter: blur(.2px); z-index:0;}
+    @keyframes fall{ to{ transform: translate3d(var(--x), 110vh, 0) rotate(540deg); opacity:.9; } }
+    footer{ display:flex; justify-content:space-between; align-items:center; margin-top:14px; color:var(--muted); font-size:12px; }
+  </style>
+</head>
+<body>
+  <main role="main" aria-labelledby="titulo">
+    <header>
+      <span class="badge" aria-hidden="true">Bouquet Français</span>
+      <div>
+        <h1 id="titulo">Um buquê (virtual) pra você 🌸</h1>
+        <p class="lead">Como estou longe, improvisei flores digitais — e escondi umas charadas em francês aqui dentro.</p>
+      </div>
+    </header>
+
+    <section class="bouquet" aria-label="Cartão e flores">
+      <div class="emoji" aria-hidden="true">💐</div>
+      <div class="card">
+        <p style="margin:0 0 6px">Ative as charadas em francês (ou traduções) como preferir:</p>
+        <label class="switch" for="toggle-fr">
+          <input id="toggle-fr" type="checkbox" aria-label="Mostrar em francês" checked>
+          <span>Mostrar em francês</span>
+        </label>
+        <span style="margin:0 8px; color:#c7c7d1">•</span>
+        <label class="switch" for="toggle-tr">
+          <input id="toggle-tr" type="checkbox" aria-label="Mostrar tradução (PT)">
+          <span>Mostrar tradução</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="grid" id="grid"></section>
+
+    <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button id="shuffle" class="ghost">Misturar charadas</button>
+      <button id="copy" class="btn">Copiar um “bonjour” fofo</button>
+    </div>
+
+    <footer>
+      <span>Sem pressa — é só pra puxar um papo 🙂</span>
+      <span>HTML • CSS • JavaScript</span>
+    </footer>
+  </main>
+
+  <script>
+    // petals
+    function spawnPetal(){
+      const el=document.createElement('div'); el.className='petal';
+      el.style.left=Math.random()*100+'vw';
+      el.style.animationDuration=(9+Math.random()*6)+'s';
+      el.style.animationDelay=(Math.random()*-8)+'s';
+      el.style.setProperty('--x',(Math.random()*40-20)+'vw');
+      document.body.appendChild(el); setTimeout(()=>el.remove(), 16000);
+    }
+    for(let i=0;i<14;i++) spawnPetal(); setInterval(spawnPetal,750);
+
+    const data=[
+      {fr:"Je parle toutes les langues mais n’ai pas de bouche. Qui suis-je ?", tr:"Eu falo todas as línguas, mas não tenho boca. Quem sou eu?", ans:"L’écho — o eco."},
+      {fr:"Plus je grandis, moins tu me vois. Qui suis-je ?", tr:"Quanto mais eu cresço, menos você me vê. Quem sou eu?", ans:"L’obscurité — a escuridão."},
+      {fr:"J’ai des clés mais pas de portes. Qui suis-je ?", tr:"Tenho chaves, mas não tenho portas. Quem sou eu?", ans:"Un piano — um piano."},
+      {fr:"Je suis à toi, mais les autres m’utilisent plus que toi. Qui suis-je ?", tr:"Sou seu, mas os outros usam mais que você. Quem sou eu?", ans:"Ton nom — o seu nome."},
+      {fr:"Qu’est-ce qui a un cœur qui ne bat pas ?", tr:"O que tem um coração que não bate?", ans:"Un artichaut — uma alcachofra."}
+    ];
+
+    const grid=document.getElementById('grid');
+    const toggleFr=document.getElementById('toggle-fr');
+    const toggleTr=document.getElementById('toggle-tr');
+
+    function render(list){
+      grid.innerHTML='';
+      list.forEach((r,i)=>{
+        const el=document.createElement('article'); el.className='riddle';
+        el.innerHTML=`
+          <h3>${toggleFr.checked?'Charade':'Charada'} #${i+1}</h3>
+          <p class="fr" ${toggleFr.checked?'':'style="display:none"'}>${r.fr}</p>
+          <p class="tr muted" ${toggleTr.checked?'':'style="display:none"'}>${r.tr}</p>
+          <div class="actions">
+            <button class="ghost reveal">Révéler / Mostrar resposta</button>
+            <button class="ghost share">Compartilhar</button>
+          </div>
+          <p class="ans muted" style="display:none;margin-top:8px;">${r.ans}</p>
+        `;
+        const ans=el.querySelector('.ans');
+        el.querySelector('.reveal').onclick=()=>{
+          const hidden=ans.style.display==='none';
+          ans.style.display=hidden?'block':'none';
+          el.querySelector('.reveal').textContent=hidden?'Ocultar resposta':'Révéler / Mostrar resposta';
+        };
+        el.querySelector('.share').onclick=()=>{
+          const text=encodeURIComponent(`${r.fr}\n${r.tr}\nRéponse: ${r.ans}`);
+          window.open(`https://wa.me/?text=${text}`,'_blank','noopener');
+        };
+        grid.appendChild(el);
+      });
+    }
+
+    document.getElementById('shuffle').onclick=()=>{ data.sort(()=>Math.random()-0.5); render(data); };
+    document.getElementById('copy').onclick=async()=>{
+      const msg="Bonjour :) Minhas flores hoje são digitais… et il y a des petites énigmes pour toi. On joue? 🌸";
+      try{ await navigator.clipboard.writeText(msg); alert('Copiei um bonjour fofo pra você colar!'); }
+      catch(e){ prompt('Copie a mensagem:', msg); }
+    };
+
+    toggleFr.onchange=()=>render(data);
+    toggleTr.onchange=()=>render(data);
+    render(data);
+  </script>
+</body>
+</html>
